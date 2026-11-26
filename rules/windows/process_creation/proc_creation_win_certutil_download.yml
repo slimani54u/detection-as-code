@@ -1,0 +1,25 @@
+title: Certutil Used to Download a File
+id: 3a9f0c4b-8e2d-4b7a-a6c1-5d2e8f7b9c02
+status: experimental
+description: Detects certutil.exe used with urlcache to download a file from a URL, a living-off-the-land technique to bring tools onto a host.
+references:
+    - https://attack.mitre.org/techniques/T1105/
+author: Yasser Slimani
+date: 2026-11-27
+tags:
+    - attack.command-and-control
+    - attack.t1105
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\certutil.exe'
+    selection_cli:
+        CommandLine|contains|all:
+            - 'urlcache'
+            - 'http'
+    condition: selection_img and selection_cli
+falsepositives:
+    - Rare legitimate administrative use.
+level: high

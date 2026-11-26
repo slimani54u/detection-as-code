@@ -1,0 +1,11 @@
+match:
+  - Image: 'C:\Windows\System32\net.exe'
+    CommandLine: 'net user backdoor P@ssw0rd! /add'
+    ParentImage: 'C:\Windows\System32\cmd.exe'
+no_match:
+  - Image: 'C:\Windows\System32\net.exe'
+    CommandLine: 'net user alice'
+    ParentImage: 'C:\Windows\System32\cmd.exe'
+  - Image: 'C:\Windows\System32\net1.exe'
+    CommandLine: 'net1 user svc_deploy Temp123 /add'
+    ParentImage: 'C:\Windows\CCM\ccmexec.exe'

@@ -1,0 +1,28 @@
+title: Scheduled Task Created to Run From a User-Writable Folder
+id: 9d4b2e7c-1a5f-4c3e-8b6d-7f0a1c2e3d03
+status: experimental
+description: Detects schtasks.exe creating a task whose action points to a user-writable folder (AppData, Temp, Public), a common persistence pattern.
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+author: Yasser Slimani
+date: 2026-11-27
+tags:
+    - attack.persistence
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\schtasks.exe'
+    selection_create:
+        CommandLine|contains: '/create'
+    selection_path:
+        CommandLine|contains:
+            - '\AppData\'
+            - '\Temp\'
+            - '\Users\Public\'
+    condition: all of selection_*
+falsepositives:
+    - Software updaters installed per user.
+level: medium

@@ -1,0 +1,4 @@
+pysigma==2.1.2
+pysigma-backend-splunk==3.0.1
+pyyaml
+pytest

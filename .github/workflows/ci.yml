@@ -1,0 +1,29 @@
+name: detection-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Lint rules
+        run: python -m dac lint
+      - name: Test rules (conversion, non-regression, true and false positives)
+        run: python -m pytest -q
+      - name: Build Splunk searches and documentation
+        run: python -m dac build
+      - name: Documentation must be up to date
+        run: git diff --exit-code docs/RULES.md
+      - name: Publish Splunk searches
+        uses: actions/upload-artifact@v4
+        with:
+          name: splunk-searches
+          path: build/splunk/

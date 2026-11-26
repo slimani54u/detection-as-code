@@ -1,0 +1,1 @@
+Image="*\\schtasks.exe" CommandLine="*/create*" (CommandLine IN ("*\\AppData\\*", "*\\Temp\\*", "*\\Users\\Public\\*"))

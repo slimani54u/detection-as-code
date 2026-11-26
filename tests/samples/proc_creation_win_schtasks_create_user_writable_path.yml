@@ -1,0 +1,10 @@
+match:
+  - Image: 'C:\Windows\System32\schtasks.exe'
+    CommandLine: 'schtasks /create /sc onlogon /tn Updater /tr C:\Users\bob\AppData\Roaming\upd.exe'
+  - Image: 'C:\Windows\System32\schtasks.exe'
+    CommandLine: 'schtasks.exe /Create /SC DAILY /TN x /TR "C:\Users\Public\run.bat"'
+no_match:
+  - Image: 'C:\Windows\System32\schtasks.exe'
+    CommandLine: 'schtasks /create /tn Backup /tr "C:\Program Files\Backup\backup.exe" /sc daily'
+  - Image: 'C:\Windows\System32\schtasks.exe'
+    CommandLine: 'schtasks /query /fo LIST /v'

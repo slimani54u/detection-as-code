@@ -1,0 +1,10 @@
+match:
+  - Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+    CommandLine: 'powershell.exe -NoProfile -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAKQA='
+  - Image: 'C:\Program Files\PowerShell\7\pwsh.exe'
+    CommandLine: 'pwsh.exe -EncodedCommand ZQBjAGgAbwAgAGgAaQA= -NonInteractive'
+no_match:
+  - Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+    CommandLine: 'powershell.exe -File C:\Scripts\inventory.ps1'
+  - Image: 'C:\Windows\System32\cmd.exe'
+    CommandLine: 'cmd.exe /c echo -enc test'

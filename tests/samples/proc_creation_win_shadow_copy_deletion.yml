@@ -1,0 +1,10 @@
+match:
+  - Image: 'C:\Windows\System32\vssadmin.exe'
+    CommandLine: 'vssadmin.exe Delete Shadows /All /Quiet'
+  - Image: 'C:\Windows\System32\wbem\WMIC.exe'
+    CommandLine: 'wmic shadowcopy delete'
+no_match:
+  - Image: 'C:\Windows\System32\vssadmin.exe'
+    CommandLine: 'vssadmin list shadows'
+  - Image: 'C:\Windows\System32\wbem\WMIC.exe'
+    CommandLine: 'wmic shadowcopy list brief'
